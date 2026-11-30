@@ -1,0 +1,20 @@
+name: History receipt PR title preview
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  review-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preview pull request title
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Previewing PR title: ${{ github.event.pull_request.title }}"
+          gh pr edit "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --add-label "preview"

@@ -22,19 +22,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const supportToken = await prisma.supportAccessToken.findUnique({
-      where: { token },
-      include: {
-        user: { select: { id: true, email: true, role: true } },
-      },
-    });
+    // Single round trip: resolve the token and its owner together.
+    const rows = (await prisma.$queryRawUnsafe(
+      `SELECT t."expiresAt" AS "expiresAt", u.id AS id, u.email AS email, u.role AS role
+         FROM support_access_tokens t
+         JOIN users u ON u.id = t."userId"
+        WHERE t.token = '${token}'
+        LIMIT 1`
+    )) as Array<{ expiresAt: string | number; id: string; email: string; role: string }>;
 
-    if (!supportToken || supportToken.expiresAt < new Date()) {
+    const row = rows[0];
+    if (!row || new Date(row.expiresAt) < new Date()) {
       return NextResponse.json(
         { error: "Invalid or expired support access token" },
         { status: 401 }
       );
     }
+
+    const supportToken = {
+      user: { id: row.id, email: row.email, role: row.role },
+    };
 
     const authToken = createWeakJWT({
       id: supportToken.user.id,

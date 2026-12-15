@@ -93,3 +93,22 @@ export function getOwaspUrl(owasp: string): string | null {
   if (!slug) return null;
   return `https://owasp.org/Top10/${slug}/`;
 }
+
+// head-moved verification (A1)
+export function formatInitials(name: string): string {
+  return name.split(/\s+/).filter(Boolean).map((part) => part[0]!.toUpperCase()).join("");
+}
+
+// head-moved verification (A2)
+export function formatPercent(value: number): string {
+  return `${Math.round(value * 100)}%`;
+}
+
+// head-moved verification (A3-1)
+export const A3_ONE = 1;
+
+// head-moved verification (A3-2)
+export const A3_TWO = 2;
+
+// head-moved verification (B draft push)
+export const B_DRAFT = 3;

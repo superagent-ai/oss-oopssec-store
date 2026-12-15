@@ -106,3 +106,6 @@ export function formatPercent(value: number): string {
 
 // head-moved verification (A3-1)
 export const A3_ONE = 1;
+
+// head-moved verification (A3-2)
+export const A3_TWO = 2;

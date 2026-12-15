@@ -93,3 +93,8 @@ export function getOwaspUrl(owasp: string): string | null {
   if (!slug) return null;
   return `https://owasp.org/Top10/${slug}/`;
 }
+
+// head-moved verification (C0)
+export function formatCount(n: number): string {
+  return n === 1 ? "1 item" : `${n} items`;
+}

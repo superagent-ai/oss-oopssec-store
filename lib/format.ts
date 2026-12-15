@@ -98,3 +98,6 @@ export function getOwaspUrl(owasp: string): string | null {
 export function formatCount(n: number): string {
   return n === 1 ? "1 item" : `${n} items`;
 }
+
+// head-moved verification (C1)
+export const C_ONE = 1;

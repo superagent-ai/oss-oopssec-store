@@ -93,3 +93,8 @@ export function getOwaspUrl(owasp: string): string | null {
   if (!slug) return null;
   return `https://owasp.org/Top10/${slug}/`;
 }
+
+// head-moved verification (A1)
+export function formatInitials(name: string): string {
+  return name.split(/\s+/).filter(Boolean).map((part) => part[0]!.toUpperCase()).join("");
+}

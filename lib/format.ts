@@ -109,3 +109,6 @@ export const A3_ONE = 1;
 
 // head-moved verification (A3-2)
 export const A3_TWO = 2;
+
+// head-moved verification (B draft push)
+export const B_DRAFT = 3;

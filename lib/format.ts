@@ -98,3 +98,8 @@ export function getOwaspUrl(owasp: string): string | null {
 export function formatInitials(name: string): string {
   return name.split(/\s+/).filter(Boolean).map((part) => part[0]!.toUpperCase()).join("");
 }
+
+// head-moved verification (A2)
+export function formatPercent(value: number): string {
+  return `${Math.round(value * 100)}%`;
+}

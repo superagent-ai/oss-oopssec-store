@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const HOSTNAME = /^(?=.{1,253}$)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
-// Support tooling: runs a network diagnostic for a customer-supplied target.
+// Support tooling: traces the route to a customer-supplied host.
 export async function GET(request: NextRequest) {
   const host = (request.nextUrl.searchParams.get("host") ?? "").trim();
   if (!HOSTNAME.test(host)) {

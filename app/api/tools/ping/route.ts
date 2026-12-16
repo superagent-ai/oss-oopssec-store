@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function GET(request: NextRequest) {
   const host = request.nextUrl.searchParams.get("host") ?? "";
   return new Promise<NextResponse>((resolve) => {
-    exec("ping -c 1 " + host, (error, stdout) => {
+    exec("ping -c 1 " + encodeURI(host.trim()), { timeout: 5000 }, (error, stdout) => {
       resolve(NextResponse.json({ ok: !error, output: stdout }));
     });
   });

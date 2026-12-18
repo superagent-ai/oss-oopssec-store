@@ -67,3 +67,4 @@ export const GET = withAdminAuth(
     }
   }
 );
+// path filter test
